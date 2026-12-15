@@ -1,0 +1,6 @@
+const CACHE="vong-det-v1";
+const SHELL=["./","./index.html","./style.css","./app.js","./data.json","./manifest.webmanifest","./icon.svg","./xlsx.full.min.js"];
+const XLSX_CDN="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js";
+self.addEventListener("install",e=>e.waitUntil((async()=>{const c=await caches.open(CACHE);await c.addAll(SHELL.filter(x=>x!=="./xlsx.full.min.js"));try{const r=await fetch(XLSX_CDN,{mode:"cors"});if(r.ok)await c.put("./xlsx.full.min.js",r);}catch(err){}await self.skipWaiting();})()));
+self.addEventListener("activate",e=>e.waitUntil((async()=>{const ks=await caches.keys();await Promise.all(ks.filter(k=>k!==CACHE).map(k=>caches.delete(k)));await self.clients.claim();})()));
+self.addEventListener("fetch",e=>{const u=new URL(e.request.url);if(e.request.method!=="GET")return;if(u.href===XLSX_CDN){e.respondWith(caches.match("./xlsx.full.min.js").then(r=>r||fetch(e.request)));return;}e.respondWith(caches.match(e.request).then(r=>r||fetch(e.request).then(resp=>{if(u.origin===location.origin){const copy=resp.clone();caches.open(CACHE).then(c=>c.put(e.request,copy));}return resp;}).catch(()=>caches.match("./index.html"))));});
