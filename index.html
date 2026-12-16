@@ -5,7 +5,7 @@
 <meta name="theme-color" content="#123b5d"><meta name="description" content="Tra cứu vòng dệt ngoại tuyến">
 <link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icon.svg">
 <title>Vòng Dệt Offline</title><link rel="stylesheet" href="style.css">
-<script src="https://cdn.sheetjs.com/xlsx-0.20.3/package/dist/xlsx.full.min.js"></script>
+<script src="xlsx.full.min.js"></script>
 </head>
 <body>
 <header><div class="brand"><div class="logo">VD</div><div><h1>Vòng Dệt Offline</h1><small>Tra cứu thông số vòng dệt</small></div></div><span id="net" class="pill">Đang kiểm tra</span></header>
@@ -16,7 +16,7 @@
 <label>Định lượng (g/m²)<input id="gsm" type="number" inputmode="decimal" placeholder="Ví dụ: 68"></label>
 <label>Loại manh<select id="kind"><option value="">-- Chọn loại manh --</option><option>Caro</option><option>Jumbo</option></select></label>
 <button id="search" class="primary">Tra cứu</button>
-<div id="result" class="result empty">Nhập thông số và nhấn Tra cứu.</div>
+<div id="result" class="result empty">Nhập 3 thông số và nhấn Tra cứu.</div>
 </section>
 <section class="panel compact">
 <div class="row"><div><h2>Thông tin dữ liệu</h2><p id="count" class="muted">Đang tải dữ liệu…</p></div><button id="adminOpen" class="secondary">Quản lý</button></div>
@@ -26,18 +26,18 @@
 <div class="row"><h2>Khu vực quản lý</h2><button id="closeAdmin" class="plain">Đóng</button></div>
 <div id="login">
 <label>Mật khẩu quản lý<input id="password" type="password" autocomplete="current-password" placeholder="Nhập mật khẩu"></label>
-<button id="loginBtn" class="primary">Đăng nhập</button><p class="muted small">Mật khẩu mặc định bản thử nghiệm: <b>123456</b>. Hãy đổi trong file app.js trước khi phát hành rộng rãi.</p>
+<button id="loginBtn" class="primary">Đăng nhập</button><p class="muted small">Mật khẩu mặc định bản thử nghiệm: <b>123456</b>. Có thể đổi trong file app.js trước khi phát hành rộng rãi.</p>
 </div>
 <div id="manager" class="hidden">
 <p><b>Cập nhật bằng Excel (.xlsx)</b></p>
-<p class="muted small">Chọn file Excel có sheet “Du lieu”, dữ liệu nằm ở cột A:E: Khổ cận dưới, Khổ cận trên, Định lượng, Loại manh, Vòng dệt. Thao tác sẽ thay thế toàn bộ dữ liệu trên điện thoại này.</p>
+<p class="muted small">Chọn file Excel có sheet “Du lieu”. Cột A:G gồm: Khổ cận dưới, Khổ cận trên, Định lượng, Loại manh, Phi/Vòng dệt, Máy dệt số, Ghi chú thêm. Cột F và G có thể để trống. Cập nhật sẽ thay thế toàn bộ dữ liệu trên điện thoại này.</p>
 <label>Chọn file Excel<input id="excelFile" type="file" accept=".xlsx,.xls"></label>
 <button id="importBtn" class="primary">Kiểm tra và cập nhật dữ liệu</button>
 <div id="importStatus" class="result empty">Chưa chọn file.</div>
 <button id="logout" class="secondary">Đăng xuất quản lý</button>
 </div>
 </section>
-<footer>Vòng Dệt Offline · Phiên bản thử nghiệm 1.0</footer>
+<footer>Vòng Dệt Offline · Phiên bản 2.0</footer>
 </main>
 <script src="app.js"></script>
 </body></html>

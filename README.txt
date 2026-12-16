@@ -1,20 +1,28 @@
-VONG DET OFFLINE - BAN THU NGHIEM 1.0
+VONG DET OFFLINE - PHIEN BAN 2.0
 
-Cach chay thu:
-1. Giai nen thu muc nay.
-2. PWA can duoc host qua HTTPS de cai dat va dung Service Worker. Mo file index.html truc tiep khong du de cai dat PWA.
-3. Tai len hosting tinh (GitHub Pages, Netlify, Cloudflare Pages...) toan bo cac file trong thu muc.
-4. Mo URL HTTPS tren Safari iPhone / Chrome Android va chon Add to Home Screen / Install.
-5. Mo lan dau khi co Internet de tai va cache ung dung + bo doc Excel. Sau do tra cuu ngoai tuyen.
-6. Mat khau quan ly thu nghiem: 123456.
+CAP NHAT MOI:
+- Tra cuu bang 3 thong so: Kho, Dinh luong, Loai manh.
+- Hien thi 3 ket qua: Phi/Vong det, May det so, Ghi chu them.
+- Nhap Excel sheet "Du lieu" theo cot A:G:
+  A Kho can duoi (mm)
+  B Kho can tren (mm)
+  C Dinh luong (g/m2)
+  D Loai manh (Caro/Jumbo)
+  E Phi/Vong det (mm)
+  F May det so
+  G Ghi chu them
+- Cot F va G duoc phep de trong.
+- Nhap Excel thay the toan bo du lieu tren dien thoai dang cap nhat.
+- Du lieu luu tren tung dien thoai; moi may can nhap file Excel rieng.
 
-Cap nhat Excel:
-- Sheet Du lieu, dong dau la tieu de, du lieu tu dong 2, cot A:E.
-- A: Kho can duoi; B: Kho can tren; C: Dinh luong; D: Loai manh (Caro/Jumbo); E: Vong det.
-- Nhap Excel se THAY THE toan bo du lieu tren dien thoai dang nhap. Quan ly phai gui file cho tung nhan vien de ho nhap tren may cua minh.
+CAP NHAT GITHUB PAGES:
+1. Giai nen ZIP nay.
+2. Mo repository GitHub: letandatbbhp-jpg/Tra-Cuu-Vong-Det.
+3. Upload va commit cac file trong thu muc nay vao thu muc goc (root), ghi de file cu:
+   index.html, app.js, style.css, sw.js, data.json, manifest.webmanifest, icon.svg.
+4. Cho GitHub Pages deploy xong.
+5. Tren moi dien thoai, ket noi Internet, mo ung dung Vong Det Offline, dong/mo lai hoac tai lai trang de nhan phien ban moi.
+6. Vao Quan ly, nhap file Excel moi co sheet Du lieu va du 7 cot A:G.
+7. Kiem tra tra cuu, sau do tat Internet de thu ngoai tuyen.
 
-Gioi han can biet:
-- Mat khau trong ban PWA offline nay chi la khoa giao dien co ban, khong phai bao mat cap doanh nghiep; nguoi co ky nang co the xem ma nguon.
-- Du lieu luu rieng tren tung may (localStorage). Khong tu dong dong bo.
-- Thu vien doc XLSX duoc tai tu CDN va cache khi cai dat lan dau co Internet; neu CDN khong truy cap duoc thi nhap Excel khong hoat dong. Tra cuu van dung voi du lieu mau.
-- Nen thay mat khau thu nghiem va kiem thu tren cac may truoc khi dua vao su dung chinh thuc.
+Mat khau quan ly mac dinh ban thu nghiem: 123456.
