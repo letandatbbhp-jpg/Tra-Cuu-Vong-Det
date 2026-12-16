@@ -5,6 +5,29 @@ const norm=s=>String(s??"").trim().toLowerCase().normalize("NFD").replace(/[\u03
 function setCount(){ $("count").textContent=`${records.length} dòng dữ liệu đang lưu trên thiết bị này.`;}
 function showResult(msg,cls="empty"){ $("result").className="result "+cls; $("result").innerHTML=msg;}
 function safe(v){return String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
+
+async function ensureXLSX(){
+ if(window.XLSX)return true;
+ const urls=[
+  "./xlsx.full.min.js",
+  "https://cdn.sheetjs.com/xlsx-0.20.3/package/dist/xlsx.full.min.js",
+  "https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"
+ ];
+ for(const url of urls){
+  try{
+   await new Promise((resolve,reject)=>{
+    const script=document.createElement("script");
+    script.src=url;
+    script.onload=()=>resolve();
+    script.onerror=()=>{script.remove();reject(new Error("Không tải được "+url));};
+    document.head.appendChild(script);
+   });
+   if(window.XLSX)return true;
+  }catch(e){}
+ }
+ return false;
+}
+
 async function loadData(){try{const saved=localStorage.getItem("vd_records");records=saved?JSON.parse(saved):await (await fetch("data.json")).json();}catch(e){records=[];}setCount();}
 function search(){
  const w=Number($("width").value),g=Number($("gsm").value),t=norm($("kind").value);
@@ -44,7 +67,10 @@ function validate(list){
 $("importBtn").onclick=async()=>{
  const f=$("excelFile").files[0];
  if(!f){$("importStatus").textContent="Vui lòng chọn file Excel.";return;}
- if(!window.XLSX){$("importStatus").textContent="Chưa tải được bộ đọc Excel. Hãy kết nối Internet một lần rồi mở lại ứng dụng.";return;}
+ $("importStatus").className="result empty";
+ $("importStatus").textContent="Đang tải bộ đọc Excel...";
+ const ready=await ensureXLSX();
+ if(!ready){$("importStatus").className="result error";$("importStatus").textContent="Không tải được bộ đọc Excel. Hãy kiểm tra Internet, tải lại ứng dụng rồi thử lại.";return;}
  try{
   const buf=await f.arrayBuffer(),book=XLSX.read(buf,{type:"array"});
   const sheet=book.Sheets["Du lieu"]||book.Sheets[book.SheetNames[0]];
