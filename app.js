@@ -29,8 +29,10 @@ function validate(list){
  if(!list.length)return "File không có dữ liệu. Kiểm tra sheet Du lieu và dòng tiêu đề.";
  for(let i=0;i<list.length;i++){
   const r=list[i];
-  if(!Number.isFinite(+r.min)||!Number.isFinite(+r.max)||!Number.isFinite(+r.gsm)||!Number.isFinite(+r.ring)||+r.min>+r.max||!["caro","jumbo"].includes(norm(r.type)))
-   return `Dòng dữ liệu ${i+2} không hợp lệ. Kiểm tra cột A:E; F (Máy dệt số) và G (Ghi chú thêm) được phép để trống.`;
+  if(!Number.isFinite(+r.min)||!Number.isFinite(+r.max)||!Number.isFinite(+r.gsm)||!Number.isFinite(+r.ring)||+r.min>+r.max)
+   return `Dòng dữ liệu ${i+2}: cột A, B, C và E phải là số hợp lệ; Khổ cận dưới không được lớn hơn Khổ cận trên.`;
+  if(!["caro","jumbo"].includes(norm(r.type)))
+   return `Dòng dữ liệu ${i+2}: cột D (Loại manh) chỉ được nhập Caro hoặc Jumbo.`;
  }
  for(let i=0;i<list.length;i++)for(let j=i+1;j<list.length;j++){
   const a=list[i],b=list[j];
@@ -50,8 +52,11 @@ $("importBtn").onclick=async()=>{
   const list=[];
   for(let i=1;i<raw.length;i++){
    const a=raw[i]||[];
-   if(a.slice(0,7).every(v=>v===null||String(v).trim()===""))continue;
-   if(a.slice(0,5).some(v=>v===null||String(v).trim()===""))throw Error(`Dòng ${i+1}: thiếu dữ liệu bắt buộc ở cột A:E.`);
+   // Ignore instruction/notes rows when the required A:E cells are all empty.
+   if(a.slice(0,5).every(v=>v===null||String(v).trim()===""))continue;
+   const required=["Khổ cận dưới (A)","Khổ cận trên (B)","Định lượng (C)","Loại manh (D)","Phi/Vòng dệt (E)"];
+   const missing=a.slice(0,5).map((v,k)=>(v===null||String(v).trim()==="")?required[k]:null).filter(Boolean);
+   if(missing.length)throw Error(`Dòng Excel ${i+1} thiếu: ${missing.join(", ")}. Hãy kiểm tra dòng này trong sheet Du lieu.`);
    const kind=norm(a[3]);
    if(!["caro","jumbo"].includes(kind))throw Error(`Dòng ${i+1}: Loại manh phải là Caro hoặc Jumbo.`);
    list.push({min:Number(a[0]),max:Number(a[1]),gsm:Number(a[2]),type:kind==="caro"?"Caro":"Jumbo",ring:a[4],machine:a[5]??"",note:a[6]??""});

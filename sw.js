@@ -1,4 +1,4 @@
-const CACHE="vong-det-v4";
+const CACHE="vong-det-v5";
 const SHELL=["./","./index.html","./style.css","./app.js","./data.json","./manifest.webmanifest","./icon.svg","./xlsx.full.min.js"];
 const XLSX_CDN="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js";
 self.addEventListener("install",e=>e.waitUntil((async()=>{const c=await caches.open(CACHE);await c.addAll(SHELL.filter(x=>x!=="./xlsx.full.min.js"));try{const r=await fetch(XLSX_CDN,{mode:"cors"});if(r.ok)await c.put("./xlsx.full.min.js",r);}catch(err){}await self.skipWaiting();})()));
