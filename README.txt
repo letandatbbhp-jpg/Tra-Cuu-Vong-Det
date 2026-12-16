@@ -26,3 +26,5 @@ CAP NHAT GITHUB PAGES:
 7. Kiem tra tra cuu, sau do tat Internet de thu ngoai tuyen.
 
 Mat khau quan ly mac dinh ban thu nghiem: 123456.
+
+BAN 2.1: Bo qua dong chi co ghi chu o F/G neu A:E rong; thong bao loi ro cot nao thieu; cache v5 de bat buoc tai ban moi.
